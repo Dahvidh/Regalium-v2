@@ -63,7 +63,7 @@ function MainApp() {
       }
 
       const revealTargets = root.querySelectorAll<HTMLElement>(
-        'section:not(.hero) .section-kicker, section:not(.hero) .section-title, .info-card, .utility-card, .roadmap, .buy-card, .cta-panel, .faq, .stats .stat'
+        'section:not(.hero) .section-kicker, section:not(.hero) .section-title, .info-card, .utility-card, .roadmap, .buy-card, .cta-panel, .faq, .stats .stat, .arena-topline, .arena-heading, .arena-stage, .arena-bottomline'
       );
       revealTargets.forEach((element) => {
         if (reduceMotion) {
