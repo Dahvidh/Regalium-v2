@@ -720,6 +720,7 @@ footer button:hover, footer a:hover { color: var(--gold-light); }
 /* Regalium controller preloader */
 html.regalium-is-loading,html.regalium-is-loading body{overflow:hidden}
 .regalium-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:radial-gradient(ellipse at 50% 42%,rgba(104,72,161,.16),transparent 42%),#050508;opacity:1;visibility:visible;animation:regalium-loader-enter .35s ease-out both;transition:opacity .55s ease,visibility .55s ease}
+.regalium-loader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
 .regalium-loader-mark{width:min(66vw,270px);filter:drop-shadow(0 0 22px rgba(214,177,90,.14));animation:regalium-loader-float 2.8s ease-in-out infinite}
 .regalium-loader-mark svg{display:block;width:100%;height:auto;overflow:visible}
 .loader-controller{fill:none;stroke:#b6a9c2;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
