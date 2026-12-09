@@ -1,4 +1,4 @@
-import { POLYGON_AMOY } from './config';
+import { POLYGON_AMOY } from './config.js';
 
 export async function rpc<T>(method: string, params: unknown[] = []): Promise<T> {
     const response = await fetch(POLYGON_AMOY.rpcUrl, {
