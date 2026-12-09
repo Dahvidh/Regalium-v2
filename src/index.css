@@ -906,3 +906,31 @@ html.regalium-is-loading,html.regalium-is-loading body{overflow:hidden}
  .world-artwork{min-height:320px}
  .world-feature{min-height:0}
 }
+
+
+/* Axie-style game discovery layout, expressed in Regalium's visual identity. */
+.world-game-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:38px}
+.world-game-card{display:flex;min-width:0;flex-direction:column;overflow:hidden;border:1px solid rgba(220,190,126,.17);background:#100d16;color:inherit;text-decoration:none;transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease}
+.world-game-card:not(.is-planned){cursor:pointer}
+.world-game-card:hover{transform:translateY(-7px);border-color:rgba(222,190,123,.55);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.world-game-art{position:relative;isolation:isolate;display:flex;min-height:clamp(260px,29vw,390px);flex:1;flex-direction:column;justify-content:space-between;overflow:hidden;padding:20px;background-size:cover;background-position:center;transition:background-size .5s ease}
+.world-game-art:before{position:absolute;z-index:-1;inset:0;content:"";background:linear-gradient(180deg,rgba(5,5,9,.35),transparent 32%,rgba(5,5,9,.12) 54%,rgba(5,5,9,.86) 100%)}
+.world-game-arena .world-game-art{background-image:url("https://images.unsplash.com/photo-1766412904411-1ba2c6181438?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1500")}
+.world-game-forge .world-game-art{background-image:url("https://images.unsplash.com/photo-1712300274358-8cf2d0004571?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1500")}
+.world-game-nexus .world-game-art{background-image:url("https://images.unsplash.com/photo-1766412904411-1ba2c6181438?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=1500");background-position:70% center}
+.world-game-art-shade{position:absolute;z-index:-1;inset:0;background:linear-gradient(120deg,rgba(31,19,44,.2),rgba(7,7,12,.18))}
+.world-game-number,.world-game-status{position:relative;z-index:1;align-self:flex-start;color:rgba(255,242,211,.76);font-size:8px;letter-spacing:.2em}
+.world-game-status{padding:7px 9px;border:1px solid rgba(230,204,150,.35);background:rgba(8,7,12,.52);backdrop-filter:blur(8px)}
+.world-game-status.available{color:#c5e5cb;border-color:rgba(145,203,158,.48)}
+.world-game-glyph{position:relative;z-index:1;display:grid;place-items:center;width:48px;height:48px;margin-top:auto;margin-bottom:15px;border:1px solid rgba(235,207,151,.45);background:rgba(10,8,14,.48);color:#f0d69a;backdrop-filter:blur(8px)}
+.world-game-art-title{position:relative;z-index:1;color:#fff2d6;font:500 clamp(25px,3vw,38px)/1 Georgia,serif;letter-spacing:-.035em;text-shadow:0 4px 18px rgba(0,0,0,.7)}
+.world-game-copy{display:flex;min-height:172px;flex-direction:column;padding:20px 21px 18px}
+.world-game-copy>span{color:#d7b56f;font-size:8px;letter-spacing:.18em}
+.world-game-copy p{margin-top:12px;color:rgba(246,239,224,.54);font-size:11px;line-height:1.8}
+.world-game-copy b{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:18px;color:#f0d69a;font-size:8px;letter-spacing:.17em}
+.world-game-card.is-planned{opacity:.83}
+.world-game-card.is-planned .world-game-copy b{color:rgba(240,214,154,.55)}
+.world-disclaimer{margin-top:20px}
+@media(max-width:850px){.world-game-grid{grid-template-columns:1fr 1fr}.world-game-card:first-child{grid-column:1/-1}.world-game-card:first-child .world-game-art{min-height:380px}}
+@media(max-width:560px){.world-game-grid{grid-template-columns:1fr;gap:12px;margin-top:25px}.world-game-card:first-child{grid-column:auto}.world-game-art{min-height:290px}.world-game-card:first-child .world-game-art{min-height:330px}.world-game-copy{min-height:150px;padding:17px}.world-intro{margin-bottom:22px}}
+@media(prefers-reduced-motion:reduce){.world-game-card,.world-game-art{transition:none}.world-game-card:hover{transform:none}}
