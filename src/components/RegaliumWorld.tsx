@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import { ArrowUpRight, Gamepad2, Hammer, Network, Sparkles } from 'lucide-react';
 
 const experiences = [
@@ -7,92 +6,81 @@ const experiences = [
     number: '01',
     name: 'Regalium Arena',
     category: 'ACTION PLATFORMER',
-    status: 'PLAY EXPERIENCE',
-    title: 'Prove your place in the Arena.',
-    description: 'A skill-first game experience in the Regalium universe. Gameplay comes first; blockchain reward integration will be introduced only when it is ready.',
-    action: 'Enter the Arena',
+    status: 'PLAY NOW',
+    description: 'Enter the trial. Master the levels. Prove your skill in the first playable experience from the Regalium universe.',
     href: 'https://combatgame.vercel.app',
     icon: Gamepad2,
-    art: 'arena-art',
-    live: true,
+    art: 'world-game-arena',
+    available: true,
   },
   {
     id: 'forge',
     number: '02',
     name: 'The Forge',
-    category: 'CREATION & CRAFT',
+    category: 'CREATE · CRAFT · PROGRESS',
     status: 'IN DEVELOPMENT',
-    title: 'Shape what comes next.',
-    description: 'A planned realm for creation, progression and player-made experiences. Details will be published as the experience takes shape.',
-    action: 'Explore the vision',
-    href: '#arena',
+    description: 'A future realm for crafting, progression and the tools that let players shape their own journey.',
+    href: '#',
     icon: Hammer,
-    art: 'forge-art',
-    live: false,
+    art: 'world-game-forge',
+    available: false,
   },
   {
     id: 'nexus',
     number: '03',
     name: 'The Nexus',
-    category: 'COMMUNITY & DISCOVERY',
-    status: 'PLANNED REALM',
-    title: 'A universe connected by players.',
-    description: 'A planned home for discovery and community experiences across the wider Regalium ecosystem.',
-    action: 'Discover the realm',
-    href: '#arena',
+    category: 'COMMUNITY · DISCOVERY',
+    status: 'COMING LATER',
+    description: 'The meeting point of the Regalium universe: discover experiences, find your people and explore what comes next.',
+    href: '#',
     icon: Network,
-    art: 'nexus-art',
-    live: false,
+    art: 'world-game-nexus',
+    available: false,
   },
 ];
 
 export default function RegaliumWorld() {
-  const [active, setActive] = useState('arena');
-  const selected = experiences.find((item) => item.id === active) ?? experiences[0];
-  const SelectedIcon = selected.icon;
-
   return (
     <section id="games" className="regalium-world-section">
       <div className="regalium-world-inner">
-        <div className="world-overline"><span><Sparkles size={13}/> THE REALM OF REGALIUM</span><span>DISCOVER / PLAY / PROGRESS</span></div>
+        <div className="world-overline">
+          <span><Sparkles size={13}/> THE REGALIUM UNIVERSE</span>
+          <span>EXPLORE · PLAY · BUILD</span>
+        </div>
         <div className="world-intro">
           <div>
-            <p className="world-kicker">THE WORLD IS YOURS TO EXPLORE</p>
-            <h2>More than a token.<br/><em>A world in motion.</em></h2>
+            <p className="world-kicker">A UNIVERSE OF EXPERIENCES</p>
+            <h2>Choose your<br/><em>next adventure.</em></h2>
           </div>
-          <p className="world-intro-copy">Regalium is being built as a connected GameFi universe. Explore the experiences taking shape, discover the vision behind each realm, and follow the journey as it grows.</p>
+          <p className="world-intro-copy">Regalium is more than a token. It is a growing game universe where every realm has its own challenges, stories and ways to take part. Start with the Arena and follow the world as it expands.</p>
         </div>
-
-        <div className="world-feature">
-          <div className={`world-artwork ${selected.art}`} aria-hidden="true">
-            <div className="world-art-grid"/>
-            <div className="world-art-sun"/>
-            <div className="world-art-rune">R</div>
-            <div className="world-art-orbit orbit-a"/>
-            <div className="world-art-orbit orbit-b"/>
-            <div className="world-art-horizon"/>
-            <div className="world-art-caption"><span>REGALIUM / REALM {selected.number}</span><b>{selected.name.toUpperCase()}</b></div>
-          </div>
-          <div id="world-feature-panel" className="world-feature-panel" role="tabpanel">
-            <div className="world-feature-top"><span>FEATURED EXPERIENCE</span><span className={selected.live ? 'world-status is-live' : 'world-status'}>{selected.status}</span></div>
-            <div className="world-feature-icon"><SelectedIcon size={19}/><span>{selected.category}</span></div>
-            <h3>{selected.title}</h3>
-            <p>{selected.description}</p>
-            <a href={selected.href} target={selected.live ? '_blank' : undefined} rel={selected.live ? 'noreferrer' : undefined} className="world-action">{selected.action}<ArrowUpRight size={17}/></a>
-            <div className="world-feature-foot"><span>RGLM ECOSYSTEM</span><span>{selected.number} / 03</span></div>
-          </div>
-        </div>
-
-        <div className="world-experience-list" role="tablist" aria-label="Regalium realms">
+        <div className="world-game-grid">
           {experiences.map((item) => {
             const Icon = item.icon;
-            const isActive = active === item.id;
-            return <button key={item.id} type="button" role="tab" aria-selected={isActive} aria-controls="world-feature-panel" onClick={() => setActive(item.id)} className={`world-experience-tab ${isActive ? 'active' : ''}`}>
-              <span className="world-tab-number">{item.number}</span><span className="world-tab-icon"><Icon size={18}/></span><span className="world-tab-copy"><b>{item.name}</b><small>{item.category}</small></span><span className="world-tab-state">{item.live ? 'EXPERIENCE' : 'COMING INTO VIEW'}</span><ArrowUpRight className="world-tab-arrow" size={16}/>
-            </button>;
+            const card = (
+              <>
+                <div className="world-game-art">
+                  <div className="world-game-art-shade"/>
+                  <span className="world-game-number">{item.number} / REALM</span>
+                  <span className={item.available ? 'world-game-status available' : 'world-game-status'}>{item.status}</span>
+                  <span className="world-game-glyph"><Icon size={24}/></span>
+                  <span className="world-game-art-title">{item.name}</span>
+                </div>
+                <div className="world-game-copy">
+                  <span>{item.category}</span>
+                  <p>{item.description}</p>
+                  <b>{item.available ? 'ENTER EXPERIENCE' : 'FOLLOW DEVELOPMENT'} <ArrowUpRight size={16}/></b>
+                </div>
+              </>
+            );
+            return item.available ? (
+              <a key={item.id} className={`world-game-card ${item.art}`} href={item.href} target="_blank" rel="noreferrer">{card}</a>
+            ) : (
+              <article key={item.id} className={`world-game-card ${item.art} is-planned`}>{card}</article>
+            );
           })}
         </div>
-        <div className="world-disclaimer">Experiences and timelines are subject to development. Planned realms are not represented as currently playable features.</div>
+        <div className="world-disclaimer">The Arena is an available play experience. The Forge and Nexus are planned experiences and are not currently playable. RGLM reward integration is not implied to be live in any game unless separately announced.</div>
       </div>
     </section>
   );
