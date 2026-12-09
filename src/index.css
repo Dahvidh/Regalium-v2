@@ -715,3 +715,22 @@ footer button:hover, footer a:hover { color: var(--gold-light); }
  .arena-tab{transition:none}
  .arena-tab:hover{transform:none}
 }
+
+
+/* Regalium controller preloader */
+html.regalium-is-loading,html.regalium-is-loading body{overflow:hidden}
+.regalium-loader{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;background:radial-gradient(ellipse at 50% 42%,rgba(104,72,161,.16),transparent 42%),#050508;opacity:1;visibility:visible;animation:regalium-loader-enter .35s ease-out both;transition:opacity .55s ease,visibility .55s ease}
+.regalium-loader-mark{width:min(66vw,270px);filter:drop-shadow(0 0 22px rgba(214,177,90,.14));animation:regalium-loader-float 2.8s ease-in-out infinite}
+.regalium-loader-mark svg{display:block;width:100%;height:auto;overflow:visible}
+.loader-controller{fill:none;stroke:#b6a9c2;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.loader-controls,.loader-buttons,.loader-pills{fill:#c7b9d1;stroke:#c7b9d1;stroke-width:3;stroke-linecap:round}
+.loader-crest{fill:#d6b15a;stroke:#d6b15a;stroke-width:2;stroke-linejoin:round}
+.loader-pedestal{fill:#a99bb5;opacity:.8}.loader-pedestal-top{fill:#d6b15a;opacity:.9}
+.regalium-loader-word{margin-top:12px;color:#f0dfb5;font:500 19px Georgia,serif;letter-spacing:.42em;padding-left:.42em}
+.regalium-loader-caption{margin-top:10px;color:rgba(232,215,177,.42);font-size:8px;letter-spacing:.27em}
+.regalium-loader-track{width:116px;height:2px;margin-top:24px;overflow:hidden;background:rgba(255,255,255,.1)}
+.regalium-loader-track span{display:block;width:40%;height:100%;background:linear-gradient(90deg,#9473d0,#e4c67f);animation:regalium-loader-progress 1.15s ease-in-out infinite}
+@keyframes regalium-loader-enter{from{opacity:0}to{opacity:1}}
+@keyframes regalium-loader-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes regalium-loader-progress{0%{transform:translateX(-110%)}100%{transform:translateX(290%)}}
+@media(prefers-reduced-motion:reduce){.regalium-loader,.regalium-loader-mark,.regalium-loader-track span{animation:none}.regalium-loader{transition:opacity .12s ease,visibility .12s ease}}
