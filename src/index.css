@@ -848,3 +848,61 @@ html.regalium-is-loading,html.regalium-is-loading body{overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  .world-artwork,.world-experience-tab,.world-action{transition:none}
 }
+
+
+/* Image-led fantasy world pass: replace abstract placeholder art with real environments. */
+.regalium-world-hero{
+  background-image:
+    linear-gradient(90deg,rgba(7,6,12,.98) 0%,rgba(7,6,12,.86) 35%,rgba(7,6,12,.28) 70%,rgba(7,6,12,.42) 100%),
+    linear-gradient(0deg,rgba(7,6,12,.76),transparent 42%),
+    url("https://images.unsplash.com/photo-1712300274358-8cf2d0004571?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2600");
+  background-size:cover;
+  background-position:center 48%;
+}
+.regalium-world-hero:after{opacity:.11}
+.world-hero-veil{
+  background:linear-gradient(90deg,#08070d 0%,rgba(8,7,13,.76) 34%,rgba(8,7,13,.08) 76%,rgba(8,7,13,.2) 100%),
+    linear-gradient(0deg,rgba(8,7,13,.52),transparent 44%);
+}
+.world-hero-stage{filter:drop-shadow(0 20px 70px rgba(0,0,0,.55))}
+.world-feature{grid-template-columns:minmax(0,1.55fr) minmax(300px,.55fr);min-height:500px}
+.world-artwork{
+  min-height:500px;
+  background-size:cover;
+  background-position:center 46%;
+}
+.world-artwork:before{
+  z-index:1;
+  background:linear-gradient(180deg,rgba(5,5,9,.05) 0%,rgba(5,5,9,.02) 35%,rgba(5,5,9,.84) 100%),
+    linear-gradient(90deg,rgba(5,5,9,.15),transparent 55%);
+}
+.world-art-grid,.world-art-sun,.world-art-rune,.world-art-orbit,.world-art-horizon{display:none}
+.arena-art{
+  background-image:url("https://images.unsplash.com/photo-1766412904411-1ba2c6181438?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2000");
+}
+.forge-art{
+  background-image:linear-gradient(90deg,rgba(13,8,9,.18),rgba(13,8,9,.08)),url("https://images.unsplash.com/photo-1712300274358-8cf2d0004571?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2000");
+  background-position:center 60%;
+}
+.nexus-art{
+  background-image:linear-gradient(90deg,rgba(7,10,22,.15),rgba(7,10,22,.08)),url("https://images.unsplash.com/photo-1766412904411-1ba2c6181438?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=85&w=2000");
+  background-position:center 35%;
+}
+.world-art-caption{z-index:2}
+.world-art-caption b{font-size:clamp(18px,2.4vw,30px);text-shadow:0 3px 18px rgba(0,0,0,.75)}
+.world-art-caption span{text-shadow:0 2px 12px rgba(0,0,0,.9)}
+.world-feature-panel{background:linear-gradient(150deg,#171020,#0a0910)}
+.world-experience-tab{min-height:88px}
+.world-experience-tab.active{box-shadow:inset 0 3px #d6b15a}
+@media(max-width:850px){
+ .world-feature{grid-template-columns:1fr}
+ .world-artwork{min-height:390px}
+}
+@media(max-width:560px){
+ .regalium-world-hero{
+  background-position:58% center;
+  background-image:linear-gradient(90deg,rgba(7,6,12,.91),rgba(7,6,12,.4)),linear-gradient(0deg,rgba(7,6,12,.7),transparent 65%),url("https://images.unsplash.com/photo-1712300274358-8cf2d0004571?auto=format&fit=crop&fm=jpg&ixlib=rb-4.1.0&q=80&w=1400");
+ }
+ .world-artwork{min-height:320px}
+ .world-feature{min-height:0}
+}
