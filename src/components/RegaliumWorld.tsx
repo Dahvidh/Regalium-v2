@@ -73,7 +73,7 @@ export default function RegaliumWorld() {
             <div className="world-art-horizon"/>
             <div className="world-art-caption"><span>REGALIUM / REALM {selected.number}</span><b>{selected.name.toUpperCase()}</b></div>
           </div>
-          <div className="world-feature-panel">
+          <div id="world-feature-panel" className="world-feature-panel" role="tabpanel">
             <div className="world-feature-top"><span>FEATURED EXPERIENCE</span><span className={selected.live ? 'world-status is-live' : 'world-status'}>{selected.status}</span></div>
             <div className="world-feature-icon"><SelectedIcon size={19}/><span>{selected.category}</span></div>
             <h3>{selected.title}</h3>
