@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 
 export default function RegaliumLoader() {
   const [visible, setVisible] = useState(true);
+  const [exiting, setExiting] = useState(false);
 
   useEffect(() => {
     let hideTimer = 0;
@@ -13,8 +14,9 @@ export default function RegaliumLoader() {
       if (finished) return;
       finished = true;
       const remaining = Math.max(0, 1250 - (Date.now() - started));
-      hideTimer = window.setTimeout(() => setVisible(false), remaining);
+      hideTimer = window.setTimeout(() => setExiting(true), remaining);
       removeTimer = window.setTimeout(() => {
+        setVisible(false);
         document.documentElement.classList.remove('regalium-is-loading');
       }, remaining + 650);
     };
@@ -36,7 +38,7 @@ export default function RegaliumLoader() {
   if (!visible) return null;
 
   return (
-    <div className="regalium-loader" role="status" aria-label="Loading Regalium">
+    <div className={exiting ? "regalium-loader is-hidden" : "regalium-loader"} role="status" aria-label="Loading Regalium">
       <div className="regalium-loader-mark">
         <svg viewBox="0 0 240 170" role="img" aria-hidden="true">
           <path className="loader-controller" d="M54 30c-14 0-24 9-29 25L9 103c-5 17 3 31 18 32 13 1 22-10 31-25l13-22c4-7 10-11 19-11h70c9 0 15 4 19 11l13 22c9 15 18 26 31 25 15-1 23-15 18-32l-16-48c-5-16-15-25-29-25h-9c-7 0-12 4-16 10l-4 7H83l-4-7c-4-6-9-10-16-10z"/>
