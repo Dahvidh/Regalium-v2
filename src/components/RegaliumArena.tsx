@@ -2,9 +2,9 @@ import { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 
 const realms = [
-  { name: 'THE ARENA', code: '01', label: 'COMPETE', copy: 'A future home for competitive game experiences, player challenges and tournament formats.', tint: 0xd8b76c },
-  { name: 'THE FORGE', code: '02', label: 'CREATE', copy: 'A planned layer for digital items, game utilities and player-owned experiences.', tint: 0x9c7ae4 },
-  { name: 'THE NEXUS', code: '03', label: 'CONNECT', copy: 'A wider network for communities, events and supported game ecosystems.', tint: 0x8fc7c1 },
+  { name: 'THE ARENA', code: '01', label: 'COMPETE', copy: 'The first playable realm. Take on skill-based challenges and prove yourself in Regalium Arena.', tint: 0xd8b76c },
+  { name: 'THE FORGE', code: '02', label: 'CREATE', copy: 'A planned space for crafting, progression and digital items that can add depth to supported games.', tint: 0x9c7ae4 },
+  { name: 'THE NEXUS', code: '03', label: 'CONNECT', copy: 'A planned gathering place for players, community events and discoveries across the Regalium universe.', tint: 0x8fc7c1 },
 ];
 
 export default function RegaliumArena() {
@@ -185,12 +185,12 @@ export default function RegaliumArena() {
     <section id="arena" className="regalium-arena-section">
       <div className="arena-topline"><span>THE REGALIUM UNIVERSE</span><span>AN ECOSYSTEM IN MOTION · 001—003</span></div>
       <div className="arena-heading">
-        <div><span className="arena-kicker">BEYOND THE TOKEN</span><h2>ENTER THE<br/><em>REGALIUM</em> REALM.</h2></div>
-        <p>A connected vision for play, participation and digital ownership. Explore the pillars shaping the ecosystem as it develops.</p>
+        <div><span className="arena-kicker">MORE THAN A TOKEN</span><h2>ENTER THE<br/><em>REGALIUM</em> REALM.</h2></div>
+        <p>Regalium is being built around three ideas: play, create and connect. Explore the realms that will shape its growing game universe.</p>
       </div>
       <div className="arena-stage">
         <div className="arena-scene" ref={hostRef} aria-label="Animated three-dimensional Regalium portal environment">
-          <div className="arena-scene-caption"><span>RGLM</span><small>THE WORLD IS TAKING SHAPE</small></div>
+          <div className="arena-scene-caption"><span>RGLM</span><small>A WORLD IN THE MAKING</small></div>
         </div>
         <div className="arena-interface">
           <div className="arena-selector" role="tablist" aria-label="Explore Regalium realms">
@@ -203,7 +203,7 @@ export default function RegaliumArena() {
           <div className="arena-detail" aria-live="polite"><span>EXPLORE THE PILLAR</span><h3>{realm.name}</h3><p>{realm.copy}</p><div className="arena-detail-foot"><span>REGALIUM / {realm.code}</span><span>CONCEPT EXPERIENCE</span></div></div>
         </div>
       </div>
-      <div className="arena-bottomline"><span>PLAY IS THE ENTRY POINT.</span><span>OWNERSHIP IS THE POSSIBILITY.</span><span>THE ECOSYSTEM IS THE VISION.</span></div>
+      <div className="arena-bottomline"><span>START WITH THE GAME.</span><span>BUILD TOWARD OWNERSHIP.</span><span>GROW THE UNIVERSE TOGETHER.</span></div>
     </section>
   );
 }
