@@ -7,7 +7,7 @@ const experiences = [
     name: 'Regalium Arena',
     category: 'ACTION PLATFORMER',
     status: 'PLAY NOW',
-    description: 'Enter the trial. Master the levels. Prove your skill in the first playable experience from the Regalium universe.',
+    description: 'Face the traps, master each level and prove your skill in Regalium’s first playable adventure.',
     href: 'https://combatgame.vercel.app',
     icon: Gamepad2,
     art: 'world-game-arena',
@@ -19,7 +19,7 @@ const experiences = [
     name: 'The Forge',
     category: 'CREATE · CRAFT · PROGRESS',
     status: 'IN DEVELOPMENT',
-    description: 'A future realm for crafting, progression and the tools that let players shape their own journey.',
+    description: 'A planned realm for crafting, progression and player creativity across supported Regalium experiences.',
     href: '#',
     icon: Hammer,
     art: 'world-game-forge',
@@ -31,7 +31,7 @@ const experiences = [
     name: 'The Nexus',
     category: 'COMMUNITY · DISCOVERY',
     status: 'COMING LATER',
-    description: 'The meeting point of the Regalium universe: discover experiences, find your people and explore what comes next.',
+    description: 'A planned home for the Regalium community to discover games, meet fellow players and explore new releases.',
     href: '#',
     icon: Network,
     art: 'world-game-nexus',
@@ -52,7 +52,7 @@ export default function RegaliumWorld() {
             <p className="world-kicker">A UNIVERSE OF EXPERIENCES</p>
             <h2>Choose your<br/><em>next adventure.</em></h2>
           </div>
-          <p className="world-intro-copy">Regalium is more than a token. It is a growing game universe where every realm has its own challenges, stories and ways to take part. Start with the Arena and follow the world as it expands.</p>
+          <p className="world-intro-copy">Regalium is a game universe in the making. Start with the Arena, take on its challenges and follow the expansion into new ways to play, create and connect.</p>
         </div>
         <div className="world-game-grid">
           {experiences.map((item) => {
@@ -80,7 +80,7 @@ export default function RegaliumWorld() {
             );
           })}
         </div>
-        <div className="world-disclaimer">The Arena is an available play experience. The Forge and Nexus are planned experiences and are not currently playable. RGLM reward integration is not implied to be live in any game unless separately announced.</div>
+        <div className="world-disclaimer">Regalium Arena is the first available game. The Forge and Nexus are concepts in development, not playable releases. RGLM rewards are not yet represented as active in-game features.</div>
       </div>
     </section>
   );
